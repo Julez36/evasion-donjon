@@ -42,6 +42,5 @@ class Personnage(ABC):
     def attaquer(self) -> int:
         """Retourne le nombre de dégâts infligés (0 si l'attaque échoue).
         Méthode abstraite : chaque sous-classe DOIT la redéfinir."""
-
     def __str__(self) -> str:
         return f"{self._nom} ({self._pv}/{self._pv_max} PV)"
