@@ -1,6 +1,6 @@
 # Journal d'utilisation de l'IA (prompt log) - L'Évasion du Donjon
 
-Binôme : Prénom NOM (A) - Prénom NOM (B)
+Binôme : Jules DUFLOS (A) - Vianney FAZILLEAU (B)
 Outil(s) d'IA utilisé(s) : (ex. Copilot, Claude, ChatGPT... dans VS Code ou dans le navigateur)
 **AGENTS.md donné à l'IA (OBLIGATOIRE)** : comment ? (ex. lu automatiquement par Copilot / copié en CLAUDE.md /
 collé au début de chaque conversation ChatGPT)
@@ -11,17 +11,115 @@ collé au début de chaque conversation ChatGPT)
 
 ---
 
-## Entrée 1 - AAAA-MM-JJ - Titre court (auteur : A ou B)
+## Entrée 1 - 11/12/2026 - Test lecture du AGENT.md (auteur : A)
 
-- **Objectif** : ce que je voulais obtenir
-- **Prompt** (copier le prompt exact) :
+- **Objectif** : Je voulais tester si Gemini lisait bien le fichier AGENT.md et était conscient qu'il devait le respecter
+- **Prompt** (copier le prompt exact) : Quelles sont les consignes de AGENTS.md que tu dois respecter pour ce projet ?
   ```
   ...
   ```
-- **Résultat** : ce que l'IA a produit (résumé, fichiers modifiés)
-- **Gardé / rejeté** : ce que j'ai accepté, ce que j'ai refusé, et pourquoi
-- **Vérifié** : comment j'ai vérifié (assert, partie jouée, débogueur...)
-- **Appris** : ce que j'ai compris grâce à cet échange
+- **Résultat** : Une réponse simple ét détaillée que oui il peut le lire, qu'il est conscient qu'il doit le respecter pour chaque prompt, et m'a résumé toute les consignes sous son point de vue du AGENT.md
+- **Gardé / rejeté** : J'ai tout gardé car rien n'a été généré
+- **Vérifié** : Je n'ai pas vraiment de moyen de vérifier 
+- **Appris** : Gemini lit automatiquement le AGENT.md
+
+---
+
+## Entrée 2 - // -  (auteur : )
+
+- **Objectif** : 
+- **Prompt** (copier le prompt exact) : 
+  ```
+  ...
+  ```
+- **Résultat** : 
+- **Gardé / rejeté** : 
+- **Vérifié** : 
+- **Appris** : 
+
+---
+
+## Entrée 3 - // -  (auteur : )
+
+- **Objectif** : 
+- **Prompt** (copier le prompt exact) : 
+  ```
+  ...
+  ```
+- **Résultat** : 
+- **Gardé / rejeté** : 
+- **Vérifié** : 
+- **Appris** : 
+
+---
+
+## Entrée 4 - // -  (auteur : )
+
+- **Objectif** : 
+- **Prompt** (copier le prompt exact) : 
+  ```
+  ...
+  ```
+- **Résultat** : 
+- **Gardé / rejeté** : 
+- **Vérifié** : 
+- **Appris** : 
+
+---
+
+## Entrée 2 - // -  (auteur : )
+
+- **Objectif** : 
+- **Prompt** (copier le prompt exact) : 
+  ```
+  ...
+  ```
+- **Résultat** : 
+- **Gardé / rejeté** : 
+- **Vérifié** : 
+- **Appris** : 
+
+---
+
+## Entrée 2 - // -  (auteur : )
+
+- **Objectif** : 
+- **Prompt** (copier le prompt exact) : 
+  ```
+  ...
+  ```
+- **Résultat** : 
+- **Gardé / rejeté** : 
+- **Vérifié** : 
+- **Appris** : 
+
+---
+
+## Entrée 2 - // -  (auteur : )
+
+- **Objectif** : 
+- **Prompt** (copier le prompt exact) : 
+  ```
+  ...
+  ```
+- **Résultat** : 
+- **Gardé / rejeté** : 
+- **Vérifié** : 
+- **Appris** : 
+
+---
+
+## Entrée 2 - // -  (auteur : )
+
+- **Objectif** : 
+- **Prompt** (copier le prompt exact) : 
+  ```
+  ...
+  ```
+- **Résultat** : 
+- **Gardé / rejeté** : 
+- **Vérifié** : 
+- **Appris** : 
 
 ---
 
