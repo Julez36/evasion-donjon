@@ -27,15 +27,21 @@ collé au début de chaque conversation ChatGPT)
 
 ## Entrée 2 - // -  (auteur : )
 
-- **Objectif** : 
+- **Objectif** : assitance pour la classe guerrier et rapelle des regles donné par le poly
 - **Prompt** (copier le prompt exact) : 
-  ```
-  ...
-  ```
-- **Résultat** : 
-- **Gardé / rejeté** : 
-- **Vérifié** : 
-- **Appris** : 
+agents.md,  je suis là pour apprendre, tu ne doit pas tout faire (une 
+méthode à la fois), tu doit expliquer, rester au niveau du cours, et me rappeler de remplir 
+(il m'a proposé de m'aider sur un programme)
+PROMPTS.md (sans le remplir à ma place).
+guerrier.py, def attaque
+tu as acces en directe à tout changement que je fais ?
+verifie guerrier.py
+regard ce que j'ai fais et explique tout
+- **Résultat** : Une réponse simple ét détaillée que oui il peut le lire, qu'il est conscient qu'il doit le respecter pour chaque prompt, et m'a résumé toute les consignes sous son point de vue du AGENT.md
+en gros la meme chose que mon camarade sur son ordinateur
+- **Gardé / rejeté** : rien, il m'a simplement corrigé et proposé
+- **Vérifié** : ça marche
+- **Appris** : approfondissment des classes et app de comment il marche
 
 ---
 
