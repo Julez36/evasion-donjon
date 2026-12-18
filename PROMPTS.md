@@ -47,15 +47,49 @@ en gros la meme chose que mon camarade sur son ordinateur
 
 ## Entrée 3 - // -  (auteur : )
 
-- **Objectif** : 
-- **Prompt** (copier le prompt exact) : 
-  ```
-  ...
-  ```
+- **Objectif** : Assitance pour décrire() dans labyrithe, ne sachant pas comment s'y prendre
+- **Prompt** utliser le dict DIRECTION pour decrire ?
+donne moi la réponse pour decrire()
 - **Résultat** : 
-- **Gardé / rejeté** : 
-- **Vérifié** : 
-- **Appris** : 
+Oui, parcours les valeurs de DIRECTIONS (l. 15-20) comme ceci dans decrire :
+
+Récupère la position : l, c = position et crée passages = [].
+Boucle sur le dictionnaire :
+python
+for nom, dl, dc in DIRECTIONS.values():
+(chaque valeur te donne le nom, le décalage en ligne dl et en colonne dc).
+Appelle self.get_case(l + dl, c + dc) : si ce n'est pas MUR, ajoute nom dans passages.
+Affiche le résultat avec ", ".join(passages).
+
+⚠️ 3 petits bugs vus au passage plus haut dans labyrinthe.py :
+
+Ligne 37 : len(lines) va planter (lines est un int) -> len(self._grille[lines]).
+Ligne 39 : [lines][colonnes] n'est pas un tuple -> (lines, colonnes).
+Ligne 46 : 0 > l > len(...) signifie l < 0 et l > len(...) (toujours faux !) et il manque len(...) sur self._grille[l]. Il faut : if l < 0 or l >= len(self._grille) or c < 0 or c >= len(self._grille[l]):.
+
+(Pense à noter cet échange dans PROMPTS.md.)
+Voici decrire pour labyrinthe.py :
+
+python
+    def decrire(self, position: tuple[int, int]) -> None:
+        """Vue du héros, qui ne voit que immédiatement autour de sa case. Exemple d'affichage :
+        Les passages possibles sont : nord, sud."""
+        l, c = position
+        passages: list[str] = []
+        for nom, dl, dc in DIRECTIONS.values():
+            if self.get_case(l + dl, c + dc) != MUR:
+                passages.append(nom)
+        print("Les passages possibles sont :", ", ".join(passages) + ".")
+l, c = position extrait la ligne et la colonne actuelles.
+La boucle teste les 4 cases voisines avec self.get_case(l + dl, c + dc) : si ce n'est pas un MUR, on garde le nom de la direction, puis ", ".join(passages) les assemble séparés par ", ".
+
+Pour tester (une fois les 3 petits bugs de __init__ et get_case corrigés) : lab = Labyrinthe("niveaux/niveau1.txt"); lab.decrire(lab.get_depart()) doit afficher Les passages possibles sont : sud..
+
+(Pense à noter cet échange dans PROMPTS.md.)
+
+- **Gardé / rejeté** : Gardé
+- **Vérifié** : Vianney
+- **Appris** : utiliser les valeurs du dictionnaire dans ce cas particulier
 
 ---
 
