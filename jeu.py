@@ -15,8 +15,21 @@ def combat(heros: Personnage, monstre: Personnage) -> bool:
         Gobelin inflige 3 dégâts - 2 bloqués par l'armure = 1 PV perdus -> Conan (39/40 PV)
     (isinstance(heros, Guerrier) dit si le héros est un Guerrier ; get_armure() donne son armure)."""
     print(f"*** {heros} affronte {monstre} ! ***")
-    # À COMPLÉTER
-    pass
+    while heros.est_vivant() and monstre.est_vivant():
+        degats=heros.attaquer()
+        monstre.subir_degats(degats)
+        print(f"{heros} inflige {degats} au {monstre}")
+        if monstre.est_vivant():
+            degats=monstre.attaquer()
+            heros.subir_degats(degats)
+            if isinstance(heros, Guerrier):
+                degats_tot=max(0,degats-heros.get_armure())
+                print(f"{monstre} riposte et inflige {degats} - {heros.get_armure()} bloqué par l'amure = {degats_tot} PV perdues à {heros} -> {heros} [{heros._pv}/{heros._pv_max} PV]")
+            else:
+                degats_tot=degats
+                print(f"{monstre} riposte et inflige {degats} PV perdues à {heros} -> {heros} [{heros._pv}/{heros._pv_max} PV]")
+    return heros.est_vivant()
+        
 
 
 def entrer_case(heros: Personnage, labyrinthe: Labyrinthe, position: tuple[int, int]) -> bool:
@@ -28,5 +41,20 @@ def entrer_case(heros: Personnage, labyrinthe: Labyrinthe, position: tuple[int, 
     - sinon (couloir, sortie) : il entre."""
     l, c = position
     case = labyrinthe.get_case(l, c)
-    # À COMPLÉTER
-    pass
+    if case==POTION:
+        heros.boire_potion()
+        labyrinthe.vider_case(l,c) 
+        return True
+    elif case==MUR:
+        print("aie, un mur !")
+        return False
+    elif case in BESTIAIRE:
+        if combat(heros,creer_monstre(case)):
+            labyrinthe.vider_case(l,c) 
+            return True
+        else:
+            return False
+    else:
+        return True
+
+
