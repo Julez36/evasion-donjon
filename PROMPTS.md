@@ -25,7 +25,7 @@ collé au début de chaque conversation ChatGPT)
 
 ---
 
-## Entrée 2 - // -  (auteur : B )
+## Entrée 2 - 11/12/2026 -  (auteur : B )
 
 - **Objectif** : assitance pour la classe guerrier et rapelle des regles donné par le poly
 - **Prompt** (copier le prompt exact) : 
@@ -45,7 +45,7 @@ en gros la meme chose que mon camarade sur son ordinateur
 
 ---
 
-## Entrée 3 - // -  (auteur : B)
+## Entrée 3 - 18/12/26 -  (auteur : B)
 
 - **Objectif** : Assitance pour décrire() dans labyrithe, ne sachant pas comment s'y prendre
 - **Prompt** utliser le dict DIRECTION pour decrire ?
@@ -93,7 +93,7 @@ Pour tester (une fois les 3 petits bugs de __init__ et get_case corrigés) : lab
 
 ---
 
-## Entrée 4 - // -  (auteur : B)
+## Entrée 4 - 19/12/26 -  (auteur : B)
 
 - **Objectif** : compléter la boucle du jeu
 - **Prompt** (copier le prompt exact) : 

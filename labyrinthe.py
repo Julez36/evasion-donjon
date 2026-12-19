@@ -85,10 +85,14 @@ class Labyrinthe:
                 elif self._grille[l][c]==POTION:
                     ligne+=Fore.MAGENTA + POTION + Style.RESET_ALL
             print(ligne)
-            
+
     # ---------------- Jalon 2 ----------------
 
     def voisins(self, position: tuple[int, int]) -> list[tuple[int, int]]:
         """Les cases voisines (nord, sud, ouest, est) qui ne sont pas des murs."""
-        # À COMPLÉTER au jalon 2
-        pass
+        l, c = position
+        cases_voisines: list[tuple[int, int]] = []
+        for nom, dl, dc in DIRECTIONS.values():
+            if self.get_case(l+dl, c+dc) != MUR:
+                cases_voisines.append((l+dl, c+dc))
+        return cases_voisines
