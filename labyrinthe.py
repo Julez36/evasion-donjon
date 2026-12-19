@@ -58,8 +58,7 @@ class Labyrinthe:
         for nom, dl, dc in DIRECTIONS.values():
             if self.get_case(l + dl, c + dc) != MUR:
                 passages.append(nom)
-        print("Les passages possibles sont :", ", ".join(passages) + ".") 
-        #gen par gemini, je savais pas comment utiliser le dict pour ça
+        print("Les passages possibles sont :", ", ".join(passages) + ".")
 
     def afficher(self, position_heros: tuple[int, int]) -> None:
         """Vue du héros, en mode lumière : affichage de toute la carte, en couleur (héros @ en vert, monstres en rouge...)."""
@@ -86,10 +85,7 @@ class Labyrinthe:
                 elif self._grille[l][c]==POTION:
                     ligne+=Fore.MAGENTA + POTION + Style.RESET_ALL
             print(ligne)
-        # À COMPLÉTER. Exemple d'utilisation de colorama :
-        #     print(Fore.RED + "G" + Style.RESET_ALL)       # G en rouge, puis retour à la normale
-        # Astuce : construire chaque ligne dans une chaîne de caractères (str), puis l'afficher avec print.
-
+            
     # ---------------- Jalon 2 ----------------
 
     def voisins(self, position: tuple[int, int]) -> list[tuple[int, int]]:

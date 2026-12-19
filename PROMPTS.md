@@ -25,7 +25,7 @@ collé au début de chaque conversation ChatGPT)
 
 ---
 
-## Entrée 2 - // -  (auteur : )
+## Entrée 2 - // -  (auteur : B )
 
 - **Objectif** : assitance pour la classe guerrier et rapelle des regles donné par le poly
 - **Prompt** (copier le prompt exact) : 
@@ -45,7 +45,7 @@ en gros la meme chose que mon camarade sur son ordinateur
 
 ---
 
-## Entrée 3 - // -  (auteur : )
+## Entrée 3 - // -  (auteur : B)
 
 - **Objectif** : Assitance pour décrire() dans labyrithe, ne sachant pas comment s'y prendre
 - **Prompt** utliser le dict DIRECTION pour decrire ?
@@ -93,21 +93,33 @@ Pour tester (une fois les 3 petits bugs de __init__ et get_case corrigés) : lab
 
 ---
 
-## Entrée 4 - // -  (auteur : )
+## Entrée 4 - // -  (auteur : B)
 
-- **Objectif** : 
+- **Objectif** : compléter la boucle du jeu
 - **Prompt** (copier le prompt exact) : 
-  ```
-  ...
-  ```
+détaille les étapes et fonctions appellé pour jouer dans main.py, je n'ai pas tout le programme en tete
+verifie jouer()
+reverifie
 - **Résultat** : 
-- **Gardé / rejeté** : 
+Voici l'enchaînement exact dans jouer() (main.py) :
+
+Départ : position = labyrinthe.get_depart() (déjà fait).
+Boucle : while heros.est_vivant():
+Affichage (tes lignes 38-42 sont à mettre dedans) : labyrinthe.afficher(position) si lumiere sinon labyrinthe.decrire(position), puis print(heros).
+Saisie : touche = choisir("Déplacement (z/q/s/d), x pour quitter : ", list(DIRECTIONS) + ["x"]). Si touche == "x", on quitte la boucle (return).
+Case visée : récupère nom, dl, dc = DIRECTIONS[touche] et l, c = position, puis calcule nouvelle_pos = (l + dl, c + dc).
+Action : appelle entrer_case(heros, labyrinthe, nouvelle_pos) (qui gère mur, monstre/combat, potion, couloir et renvoie True si le héros est entré).
+Si True : mets à jour position = nouvelle_pos. Vérifie si labyrinthe.get_case(position[0], position[1]) == SORTIE : si oui, affiche la victoire et return.
+Après le while : si on sort de la boucle, le héros est mort -> affiche "GAME OVER".
+
+(Pense à noter cet échange dans PROMPTS.md.)
+- **Gardé / rejeté** : complété moi meme apres la réponse
 - **Vérifié** : 
-- **Appris** : 
+- **Appris** : à lire le fichier mdr, je n'avais pas vu la fonction choisir juste avant
 
 ---
 
-## Entrée 2 - // -  (auteur : )
+## Entrée 5 - // -  (auteur : )
 
 - **Objectif** : 
 - **Prompt** (copier le prompt exact) : 
