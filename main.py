@@ -81,7 +81,27 @@ def main() -> None:
         chemin = agent.plus_court_chemin()
         agent.suivre(chemin)
     elif mode == "4":
-        print("Mode chemin sûr à compléter à l'étape 6.")
+        agent = Agent(Guerrier("Agent", 40, 6), labyrinthe)
+        a_eviter: list[tuple[int, int]] = []
+        chemin_sur: list[tuple[int, int]] = []
+
+        while True:
+            chemin = agent.plus_court_chemin(a_eviter)
+            if not chemin:
+                print("Aucun chemin sûr : l'agent reste à l'abri.")
+                break
+
+            pv_restants = agent.pv_au_pire(chemin)
+            if pv_restants > 0:
+                print(f"Chemin sûr trouvé ({pv_restants} PV restants au pire) !")
+                chemin_sur = chemin
+                break
+            else:
+                print(f"Trop dangereux ! Chemin : {chemin}")
+                a_eviter.extend(chemin[1:-1])
+
+        if chemin_sur:
+            agent.suivre(chemin_sur)
 
 
 if __name__ == "__main__":
