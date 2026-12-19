@@ -177,17 +177,17 @@ Après le while : si on sort de la boucle, le héros est mort -> affiche "GAME O
 
 ## Entrée 2 - AAAA-MM-JJ - Codé sans IA : ...
 
-- **Ce que j'ai codé moi-même** :
+- **Ce que j'ai codé moi-même** : à 100%, rien en soi
 - **Difficulté rencontrée et comment je l'ai résolue** :
 
 ---
 
 ## Bilan du jalon 1 (fin du TD13-14)
 
-- Ce que l'IA nous a fait gagner :
-- Ce qu'elle a mal fait / ce qu'on a dû corriger :
+- Ce que l'IA nous a fait gagner :Compréhension du sujet, de la POO en pratique, ce qu'on devait écrire et comment.
+- Ce qu'elle a mal fait / ce qu'on a dû corriger :Certaines réponses n'étaient pas claires ou détaillées, on a du prendre le meilleur de chaque réponse, beaucoup de choses nous étaient inutiles.
 
 ## Bilan du jalon 2 (fin du TD15-16)
 
-- Ce que l'IA nous a fait gagner :
-- Ce qu'elle a mal fait / ce qu'on a dû corriger :
+- Ce que l'IA nous a fait gagner :Efficacité et rapidité de rédaction de code.
+- Ce qu'elle a mal fait / ce qu'on a dû corriger :Toujours certaines informations n'étaient pas claires.

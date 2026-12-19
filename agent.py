@@ -35,21 +35,58 @@ class Agent:
         """Parcours en largeur de l'arbre, comme affichage_largeur() au TD9-10, mais au lieu d'afficher
         chaque nœud, on s'arrête au premier nœud qui est sur la SORTIE et on le retourne.
         None si la sortie n'est pas dans l'arbre."""
-        
-        pass
+        file: list[Noeud] = [racine]
+        while file:
+            noeud = file.pop(0)
+            ligne, colonne = noeud.get_position()
+            if self._labyrinthe.get_case(ligne, colonne) == SORTIE:
+                return noeud
+            for enfant in noeud.get_enfants():
+                file.append(enfant)
+        return None
 
     def plus_court_chemin(self) -> list[tuple[int, int]]:
         """Construit l'arbre, cherche le nœud de la sortie, puis remonte de parent en parent
         jusqu'à la racine. Retourne la liste des positions, du départ à la sortie ([] si pas de chemin)."""
-        # À COMPLÉTER
-        return []
+        racine = self.construire_arbre()
+        noeud_sortie = self.chercher_sortie(racine)
+        if noeud_sortie is None:
+            return []
+
+        chemin: list[tuple[int, int]] = []
+        courant: Noeud | None = noeud_sortie
+        while courant is not None:
+            chemin.insert(0, courant.get_position())
+            courant = courant.get_parent()
+
+        # Vérification demandée par le sujet (voir remarque ci-dessous)
+        assert len(chemin) - 1 == noeud_sortie.profondeur()
+        return chemin
 
     def suivre(self, chemin: list[tuple[int, int]], pause: float = 0.2) -> None:
         """Joue le chemin pour de vrai, case par case, avec entrer_case() (les mêmes règles que le joueur),
         en affichant toute la carte à chaque pas (time.sleep(pause) pour avoir le temps de voir).
         S'arrête si le héros meurt ou atteint la sortie."""
-        # À COMPLÉTER
-        pass
+        if not chemin:
+            print("Aucun chemin vers la sortie.")
+            return
+
+        for position in chemin:
+            entrer_case(self._heros, self._labyrinthe, position)
+
+            if self._heros.get_pv() <= 0:
+                print("GAME OVER ! L'agent est mort.")
+                return
+
+            self._labyrinthe.afficher(position)
+            print(self._heros)
+
+            ligne, colonne = position
+            if self._labyrinthe.get_case(ligne, colonne) == SORTIE:
+                print("VICTOIRE ! L'agent s'est échappé du donjon !")
+                return
+
+            time.sleep(pause)
 
     # ---------------- Étape 6 : le chemin sûr ----------------
 
