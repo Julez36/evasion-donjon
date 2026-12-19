@@ -184,10 +184,11 @@ Après le while : si on sort de la boucle, le héros est mort -> affiche "GAME O
 
 ## Bilan du jalon 1 (fin du TD13-14)
 
-- Ce que l'IA nous a fait gagner :Compréhension du sujet, de la POO en pratique, ce qu'on devait écrire et comment.
+- Ce que l'IA nous a fait gagner :Compréhension du sujet, de la POO en pratique, ce qu'on devait écrire et comment. surtout de la verification de scripts (leurs bon fonctionnement)
 - Ce qu'elle a mal fait / ce qu'on a dû corriger :Certaines réponses n'étaient pas claires ou détaillées, on a du prendre le meilleur de chaque réponse, beaucoup de choses nous étaient inutiles.
 
 ## Bilan du jalon 2 (fin du TD15-16)
 
-- Ce que l'IA nous a fait gagner :Efficacité et rapidité de rédaction de code.
-- Ce qu'elle a mal fait / ce qu'on a dû corriger :Toujours certaines informations n'étaient pas claires.
+- Ce que l'IA nous a fait gagner : du temps dans la compréhension mais surtout de la verification de scripts (leurs bon fonctionnement)
+- Ce qu'elle a mal fait / ce qu'on a dû corriger : elle n'a rien ajouté par elle-meme, on s'est contenté de la compréhension et de la suggestion de correction donné par l'IA, certaines informations n'étaient pas claires.
+
