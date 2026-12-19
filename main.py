@@ -5,7 +5,7 @@ from archer import Archer
 from magicien import Magicien
 from labyrinthe import Labyrinthe, DIRECTIONS, SORTIE
 from jeu import entrer_case
-# from agent import Agent          # jalon 2 : enlever le # au début de cette ligne
+from agent import Agent
 
 
 def choisir(question: str, reponses: list[str]) -> str:
@@ -51,11 +51,11 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
             print("Vous avez quitté la partie")
             return
         nom, dl, dc = DIRECTIONS[touche]
-        l,c= position
-        newposition= (l+dl,c+dc)
-        if entrer_case(heros,labyrinthe,newposition):
-            position=newposition
-            if labyrinthe.get_case(position[0], position[1])==SORTIE:
+        l, c = position
+        newposition = (l + dl, c + dc)
+        if entrer_case(heros, labyrinthe, newposition):
+            position = newposition
+            if labyrinthe.get_case(position[0], position[1]) == SORTIE:
                 print("VICTOIRE !")
                 return
     print("GAME OVER !")
@@ -63,15 +63,25 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
 
 def main() -> None:
     print("=== L'Évasion du Donjon ===")
-    mode = choisir("1. Jouer   2. Jouer (mode lumiere)\n> ", ["1", "2"])
-    agent = choisir("3. Agent : plus court chemin   4. Agent : chemin sûr\n> ", ["3", "4"])
+    mode = choisir(
+        "1. Jouer   2. Jouer (mode lumière)\n"
+        "3. Agent : plus court chemin   4. Agent : chemin sûr\n> ",
+        ["1", "2", "3", "4"],
+    )
     niveau = choisir("Niveau 1 ou 2 ? ", ["1", "2"])
     if niveau == "1":
         labyrinthe = Labyrinthe("niveaux/niveau1.txt")
     else:
         labyrinthe = Labyrinthe("niveaux/niveau2.txt")
+
     if mode in ("1", "2"):
         jouer(choisir_heros(), labyrinthe, lumiere=(mode == "2"))
+    elif mode == "3":
+        agent = Agent(Guerrier("Agent", 40, 6), labyrinthe)
+        chemin = agent.plus_court_chemin()
+        agent.suivre(chemin)
+    elif mode == "4":
+        print("Mode chemin sûr à compléter à l'étape 6.")
 
 
 if __name__ == "__main__":
