@@ -88,7 +88,7 @@ Pour tester (une fois les 3 petits bugs de __init__ et get_case corrigés) : lab
 (Pense à noter cet échange dans PROMPTS.md.)
 
 - **Gardé / rejeté** : Gardé
-- **Vérifié** : Vianney
+- **Vérifié** : B
 - **Appris** : utiliser les valeurs du dictionnaire dans ce cas particulier
 
 ---
@@ -114,73 +114,46 @@ Après le while : si on sort de la boucle, le héros est mort -> affiche "GAME O
 
 (Pense à noter cet échange dans PROMPTS.md.)
 - **Gardé / rejeté** : complété moi meme apres la réponse
-- **Vérifié** : 
+- **Vérifié** : B
 - **Appris** : à lire le fichier mdr, je n'avais pas vu la fonction choisir juste avant
 
 ---
 
-## Entrée 5 - // -  (auteur : )
+## Entrée 5 - 19/12/26 -  (auteur : A )
 
-- **Objectif** : 
+- **Objectif** : rédaction de l'utilité de chaque fonction (comme demandé dans )
 - **Prompt** (copier le prompt exact) : 
-  ```
-  ...
-  ```
+ Organisation du code
+(À COMPLÉTER : une ligne par fichier, à quoi il sert)
 - **Résultat** : 
-- **Gardé / rejeté** : 
-- **Vérifié** : 
-- **Appris** : 
+Voici le rôle de chaque fichier du projet, regroupé par grande partie pour bien visualiser comment ils s'articulent ensemble :
 
----
+1. Lancement et règles du jeu
+main.py : point d'entrée du programme (python main.py). Il affiche les menus (choix du mode, du niveau et du héros), gère la boucle de déplacement clavier du joueur (jouer()) ou lance l'agent automatique.
+jeu.py : moteur des règles, partagé entre le joueur humain et l'agent. Il contient combat() (affrontement tour par tour) et entrer_case() (effet d'une case : mur bloquant, potion bue, combat contre un monstre ou simple déplacement).
+2. Les personnages (POO et héritage — Jalon 1)
+personnage.py : classe abstraite Personnage servant de modèle commun aux héros et aux monstres (nom, PV actuels/max, dégâts subis, soins, potion, et signature abstraite de attaquer()).
+guerrier.py : classe Guerrier (hérite de Personnage). Attaque avec une force fixe et réduit les dégâts reçus grâce à son armure.
+archer.py : classe Archer (hérite de Personnage). Tire des flèches avec une chance de coup plus fort selon sa dextérité, ou frappe à la dague s'il n'a plus de flèches.
+magicien.py : classe Magicien (hérite de Personnage). Lance une boule de feu en consommant du mana (rechargé en buvant une potion), ou frappe au bâton s'il manque de mana.
+monstre.py : classe Monstre (hérite de Personnage, dégâts aléatoires entre un min et un max), dictionnaire BESTIAIRE et fonction creer_monstre() pour instancier un Gobelin, un Squelette ou un Dragon à partir de son symbole sur la carte.
+3. Le donjon et les cartes
+labyrinthe.py : classe Labyrinthe qui lit un fichier texte pour stocker la grille, trouve la case départ, liste les cases voisines accessibles, et affiche soit les passages autour du héros dans le noir (decrire()), soit toute la carte en couleurs (afficher()).
+niveau1.txt et niveau2.txt (dans niveaux/) : les cartes des niveaux sous forme de caractères (# mur, D départ, S sortie, + potion, G/Q/R monstres).
+4. L'agent automatique (arbres et parcours — Jalon 2)
+noeud.py : classe Noeud représentant une case dans l'arbre d'exploration (sa position, son nœud parent, sa liste d'enfants et le calcul récursif de sa profondeur()).
+agent.py : classe Agent qui résout le labyrinthe tout seul. Elle construit l'arbre en largeur (construire_arbre()), trouve le plus_court_chemin(), déplace le héros (suivre()) et calcule les dégâts dans le pire des cas (pertes_au_pire(), pv_au_pire()) pour trouver un chemin sûr.
+5. Tests, configuration et documentation
+tests.py : script de tests (assert) pour vérifier individuellement le bon fonctionnement des classes et méthodes.
+requirements.txt : liste des dépendances externes à installer avec pip (colorama pour la coloration dans le terminal).
+.gitignore : liste des dossiers exclus de Git (.venv/ pour l'environnement virtuel Python et __pycache__/ pour les fichiers temporaires Python).
+TD13-16.pdf : le sujet complet du projet.
+README.md : présentation du projet, commandes d'installation/lancement et résumé de l'organisation du code.
+AGENTS.md : règles pédagogiques que l'assistant IA doit respecter.
+PROMPTS.md : journal évalué dans lequel vous notez vos échanges avec l'IA.
+- **Gardé / rejeté** : un recapitulé de ce qu'à dit l'IA
+- **Vérifié** : B
 
-## Entrée 2 - // -  (auteur : )
-
-- **Objectif** : 
-- **Prompt** (copier le prompt exact) : 
-  ```
-  ...
-  ```
-- **Résultat** : 
-- **Gardé / rejeté** : 
-- **Vérifié** : 
-- **Appris** : 
-
----
-
-## Entrée 2 - // -  (auteur : )
-
-- **Objectif** : 
-- **Prompt** (copier le prompt exact) : 
-  ```
-  ...
-  ```
-- **Résultat** : 
-- **Gardé / rejeté** : 
-- **Vérifié** : 
-- **Appris** : 
-
----
-
-## Entrée 2 - // -  (auteur : )
-
-- **Objectif** : 
-- **Prompt** (copier le prompt exact) : 
-  ```
-  ...
-  ```
-- **Résultat** : 
-- **Gardé / rejeté** : 
-- **Vérifié** : 
-- **Appris** : 
-
----
-
-## Entrée 2 - AAAA-MM-JJ - Codé sans IA : ...
-
-- **Ce que j'ai codé moi-même** : à 100%, rien en soi
-- **Difficulté rencontrée et comment je l'ai résolue** :
-
----
 
 ## Bilan du jalon 1 (fin du TD13-14)
 
